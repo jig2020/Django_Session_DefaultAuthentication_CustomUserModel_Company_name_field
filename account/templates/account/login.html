@@ -1,0 +1,35 @@
+<!Doctype>
+<html lang="en">
+<head>      
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>                     
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    {% comment %} #django jinger templatetag {% endcomment %}
+    <h2>Login Page</h2>
+    <div>
+        <form action="" method="post">
+            {% csrf_token %}
+            <span>{{login_form.email.label}}</span>
+            <p>{{login_form.email}}</p>
+
+            <span>{{login_form.password.label}}</span>
+            <p>{{login_form.password}}</p>
+
+            {% comment %} {% for errors in login_form.errors %}
+                <p style="color: red;">{{ errors }}</p>
+            {% endfor  %} {% endcomment %}
+
+            {% if login_form.non_field_errors %}
+                {% for err in login_form.non_field_errors %}
+                    <p style="color: red;">{{ login_form.non_field_errors }}</p>
+                {% endfor %}
+            {% endif %}
+        <button type="submit">Login</button>
+        </form> 
+    </div>
+</body>
+</html>
+{% load static %}
